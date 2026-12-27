@@ -1,0 +1,21 @@
+{
+  "name": "آنتن‌یار — همراه دور زدن رجیستری آیفون",
+  "short_name": "آنتن‌یار",
+  "description": "راهنمای هوشمند دور زدن رجیستری آیفون در ایران: استعلام، شمارش ۳۰ روز، مقایسهٔ روش‌ها، پروفایل آنتن و ابزارها.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#060c17",
+  "theme_color": "#0a1220",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
