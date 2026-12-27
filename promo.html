@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060c17">
+<title>پوسترهای آنتن‌یار — برای استوری و پست</title>
+<style>
+  :root{
+    --bg:#060c17; --text:#eaf1ff; --muted:#94a6c6;
+    --accent:#2fe0b0; --accent-2:#38bdf8;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:#03060d;color:var(--text);
+    font-family:system-ui,-apple-system,"SF Pro Text","Segoe UI",Tahoma,sans-serif;
+    padding:14px 0 40px;
+  }
+  .tip{
+    width:min(92vw,430px);margin:0 auto 14px;font-size:12.5px;color:var(--muted);
+    text-align:center;line-height:1.9
+  }
+  .frame{width:min(92vw,430px);margin:0 auto 26px}
+  .cap{font-size:11.5px;color:#6b7c9c;text-align:center;margin-top:8px}
+  .card{
+    width:100%;border-radius:26px;overflow:hidden;position:relative;
+    display:flex;flex-direction:column;justify-content:space-between;
+    padding:26px 22px 22px;
+    background:
+      radial-gradient(120% 80% at 100% 0%, rgba(56,189,248,.26), transparent 60%),
+      radial-gradient(120% 80% at 0% 100%, rgba(47,224,176,.2), transparent 55%),
+      linear-gradient(165deg,#101c34,#070d19);
+    box-shadow:0 30px 60px -30px rgba(0,0,0,.9);
+  }
+  .card.story{aspect-ratio:9/16}
+  .card.post{aspect-ratio:4/5}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand__logo{
+    width:42px;height:42px;border-radius:14px;flex:none;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#052019;
+  }
+  .brand__logo svg{width:24px;height:24px}
+  .brand strong{display:block;font-size:16px}
+  .brand span{display:block;font-size:11.5px;color:var(--muted)}
+  .big{font-size:40px;line-height:1.25;font-weight:800;letter-spacing:-.01em;margin:0}
+  .big em{font-style:normal;color:var(--accent)}
+  .sub{font-size:15px;line-height:1.9;color:var(--muted);margin:10px 0 0}
+  .rows{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+  .row{
+    display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;
+    background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);
+    border-radius:15px;padding:11px 13px
+  }
+  .row i{
+    width:28px;height:28px;border-radius:9px;flex:none;display:grid;place-items:center;
+    background:rgba(47,224,176,.14);color:var(--accent);font-style:normal;font-size:14px
+  }
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}
+  .pill{
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#052019;
+    font-weight:800;font-size:14.5px;padding:10px 16px;border-radius:99px;white-space:nowrap
+  }
+  .meta{font-size:12px;color:var(--muted);line-height:1.7;text-align:left}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-left:5px}
+  .story .big{font-size:46px}
+  .story .sub{font-size:16.5px}
+</style>
+</head>
+<body>
+  <p class="tip">از هر کادر جداگانه اسکرین‌شات بگیر (کادر استوری برای استوری و کادر پست برای پست). این نوشته‌ها بیرون کادرها هستند.</p>
+
+  <div class="frame">
+    <div class="card story">
+      <div class="brand">
+        <span class="brand__logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 20v-3M9 20v-7M14 20V9M19 20V4"/></svg>
+        </span>
+        <span><strong>آنتن‌یار</strong><span>همراه دور زدن رجیستری آیفون</span></span>
+      </div>
+      <div>
+        <p class="big">۳۰ روز<br><em>مهلت داری!</em></p>
+        <p class="sub">قبل از اینکه آنتن آیفونت قطع شود، روش درست را انتخاب کن.</p>
+        <div class="rows">
+          <div class="row"><i>✓</i>استعلام و شمارش مهلت ۳۰ روزه</div>
+          <div class="row"><i>✓</i>مقایسهٔ صادقانهٔ ۷ روش واقعی</div>
+          <div class="row"><i>✓</i>پروفایل آنتن و ابزارهای رایگان</div>
+        </div>
+      </div>
+      <div class="foot">
+        <span class="pill">لینک در بایو ↑</span>
+        <span class="meta">رایگان • بدون نصب<span class="dot"></span></span>
+      </div>
+    </div>
+    <p class="cap">کادر استوری ۹:۱۶</p>
+  </div>
+
+  <div class="frame">
+    <div class="card post">
+      <div class="brand">
+        <span class="brand__logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 20v-3M9 20v-7M14 20V9M19 20V4"/></svg>
+        </span>
+        <span><strong>آنتن‌یار</strong><span>همراه دور زدن رجیستری آیفون</span></span>
+      </div>
+      <div>
+        <p class="big">آیفون رجیستر<br>نشده؟ <em>اینجا را ببین</em></p>
+        <p class="sub">اول تصمیم درست، بعد هزینه و ترفند.</p>
+        <div class="rows">
+          <div class="row"><i>۱</i>استعلام همتا و ثبت نتیجه</div>
+          <div class="row"><i>۲</i>کدام روش به گوشی تو می‌خورد؟</div>
+          <div class="row"><i>۳</i>پروفایل آنتن، IMEI و کدهای دستوری</div>
+        </div>
+      </div>
+      <div class="foot">
+        <span class="pill">لینک در بایو</span>
+        <span class="meta">فارسی • رایگان<br>بدون نصب<span class="dot"></span></span>
+      </div>
+    </div>
+    <p class="cap">کادر پست ۴:۵</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050a14">
+<title>ریلز آنتن‌یار — ۲۴ ثانیه</title>
+<style>
+  :root{ --text:#eaf1ff; --muted:#a8b8d6; --accent:#2fe0b0; --accent2:#38bdf8; --bad:#ff6b81; }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;overflow:hidden;background:#050a14}
+  body{font-family:system-ui,-apple-system,"SF Pro Text","Segoe UI",Tahoma,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
+  #stage{
+    position:fixed;inset:0;overflow:hidden;user-select:none;
+    background:
+      radial-gradient(120% 70% at 100% 0%, rgba(56,189,248,.28), transparent 60%),
+      radial-gradient(120% 70% at 0% 100%, rgba(47,224,176,.22), transparent 55%),
+      linear-gradient(170deg,#0b1528,#050a14);
+  }
+  #bar{position:absolute;top:0;left:0;right:0;height:5px;background:rgba(255,255,255,.08);z-index:20;direction:ltr}
+  #bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:0 4px 4px 0}
+
+  .scene{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:12vh 7vw 13vh;opacity:0;visibility:hidden;transition:opacity .16s linear;
+  }
+  .scene.on{opacity:1;visibility:visible}
+
+  .kicker{
+    display:inline-block;font-size:clamp(13px,3.7vw,19px);font-weight:700;
+    padding:.32em .9em;border-radius:99px;letter-spacing:.01em;
+    background:rgba(47,224,176,.14);border:1px solid rgba(47,224,176,.38);color:#a6f5e2;
+  }
+  .kicker--blue{background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.4);color:#c3ebff}
+  .h1{font-size:clamp(40px,11.2vw,92px);font-weight:800;line-height:1.22;letter-spacing:-.02em;margin:.32em 0 .18em}
+  .h2{font-size:clamp(28px,7.6vw,56px);font-weight:800;line-height:1.35;letter-spacing:-.01em;margin:.4em 0 .1em}
+  .sub{font-size:clamp(16px,4.4vw,30px);color:var(--muted);line-height:1.9;font-weight:500;margin:.5em 0 0;max-width:92%}
+  .accent{color:var(--accent)}
+  .bad{color:var(--bad)}
+  .tiny{font-size:clamp(11px,3vw,18px);color:#7f91b3;margin:16px 0 0;line-height:1.95;max-width:92%}
+  bdi.code{
+    direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Menlo,monospace;
+    display:inline-block;background:rgba(4,9,18,.72);border:1px dashed rgba(56,189,248,.5);
+    color:#bfe9ff;border-radius:.45em;padding:.05em .45em;font-size:.92em
+  }
+
+  .sig{width:min(34vw,150px);height:auto;margin:0 0 6px;display:block}
+  .ring{position:relative;width:min(46vw,200px);aspect-ratio:1;margin:8px auto 4px}
+  .ring svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
+  .ring circle{fill:none;stroke-width:12}
+  .ring-bg{stroke:rgba(255,255,255,.08)}
+  .ring-fg{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:389.56;stroke-dashoffset:0}
+  .ring-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+  .ring-mid strong{font-size:clamp(40px,11vw,84px);font-weight:800}
+  .ring-mid span{font-size:clamp(14px,3.8vw,20px);color:var(--muted)}
+
+  .rows{display:flex;flex-direction:column;gap:12px;width:min(100%,600px);margin-top:18px}
+  .row{
+    display:flex;align-items:center;gap:12px;text-align:right;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+    border-radius:18px;padding:13px 15px;font-size:clamp(15px,4.2vw,28px);font-weight:700;line-height:1.5
+  }
+  .row i{
+    flex:none;width:1.9em;height:1.9em;border-radius:.6em;display:grid;place-items:center;
+    background:rgba(47,224,176,.15);color:var(--accent);font-style:normal;font-size:.92em
+  }
+  .row small{display:block;font-weight:500;font-size:.68em;color:#9fb0cf;margin-top:2px}
+
+  .m-grid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px;width:min(100%,620px)}
+  .m-chip{
+    padding:.46em .8em;border-radius:14px;font-size:clamp(15px,4.2vw,28px);font-weight:700;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13)
+  }
+  .m-chip.hl{background:rgba(47,224,176,.14);border-color:rgba(47,224,176,.5);color:#c9f8eb}
+
+  .save{
+    display:inline-flex;align-items:center;gap:.45em;margin-top:18px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#052019;
+    font-weight:800;font-size:clamp(18px,5.2vw,38px);padding:.5em 1em;border-radius:99px;
+    box-shadow:0 16px 40px -16px rgba(47,224,176,.7)
+  }
+  .save svg{width:1.05em;height:1.05em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+
+  .logo{
+    width:min(22vw,96px);aspect-ratio:1;border-radius:28%;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#052019;
+    box-shadow:0 20px 50px -18px rgba(47,224,176,.7);margin-bottom:4px
+  }
+  .logo svg{width:56%;height:56%}
+  .cta{
+    display:inline-block;margin-top:18px;font-weight:800;font-size:clamp(17px,4.8vw,34px);
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#052019;
+    padding:.48em 1em;border-radius:99px
+  }
+
+  /* animations */
+  .scene.on [data-an]{
+    animation-duration:var(--dur,.55s);animation-fill-mode:both;
+    animation-timing-function:cubic-bezier(.2,.8,.25,1);animation-delay:var(--d,0s)
+  }
+  .scene.on [data-an="up"]{animation-name:up}
+  .scene.on [data-an="pop"]{animation-name:pop}
+  .scene.on [data-an="ring"]{animation-name:drain;animation-duration:4.3s;animation-timing-function:linear;animation-delay:0s}
+  .scene.on [data-an="float"]{animation-name:float;animation-duration:2.6s;animation-iteration-count:infinite;animation-timing-function:ease-in-out;animation-delay:var(--d,0s)}
+  @keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+  @keyframes pop{0%{opacity:0;transform:scale(.62)}62%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  @keyframes drain{from{stroke-dashoffset:0}to{stroke-dashoffset:300}}
+  @media (prefers-reduced-motion:reduce){ .scene.on [data-an]{animation-duration:.01s!important} }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bar"><i></i></div>
+
+  <!-- ۱: قلاب (۰–۳ ثانیه) -->
+  <section class="scene">
+    <span class="kicker" data-an="up">رجیستری آیفون</span>
+    <h1 class="h1" data-an="pop" style="--d:.15s">آیفونت آنتن<br>نداره؟</h1>
+    <svg class="sig" viewBox="0 0 120 120" data-an="pop" style="--d:.45s" aria-hidden="true">
+      <circle cx="60" cy="60" r="52" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.14)" stroke-width="2"/>
+      <g fill="#2fe0b0">
+        <rect x="34" y="68" width="11" height="18" rx="4"/>
+        <rect x="51" y="58" width="11" height="28" rx="4"/>
+        <rect x="68" y="48" width="11" height="38" rx="4"/>
+        <rect x="85" y="38" width="11" height="48" rx="4"/>
+      </g>
+      <line x1="32" y1="88" x2="92" y2="34" stroke="#ff6b81" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+    <p class="sub" data-an="up" style="--d:.7s">نریز پول الکی — <span class="accent">اول اینو ببین</span></p>
+  </section>
+
+  <!-- ۲: دو کد (۳–۷ ثانیه) -->
+  <section class="scene">
+    <span class="kicker kicker--blue" data-an="up">۱۰ ثانیه</span>
+    <h2 class="h2" data-an="up" style="--d:.1s">قانونیه یا ثبت‌نشده؟</h2>
+    <div class="rows">
+      <div class="row" data-an="pop" style="--d:.35s">
+        <i>۱</i>
+        <span><bdi class="code">*#06#</bdi> IMEI را ببین<small>روی صفحه یا جعبهٔ گوشی</small></span>
+      </div>
+      <div class="row" data-an="pop" style="--d:.8s">
+        <i>۲</i>
+        <span><bdi class="code">*7777#</bdi> استعلام همتا<small>گزینهٔ ۱ و وارد کردن IMEI</small></span>
+      </div>
+      <div class="row" data-an="pop" style="--d:1.25s">
+        <i>۳</i>
+        <span>نتیجه را پیامکی می‌گیری<small>قانونی / کارکرده / ثبت‌نشده</small></span>
+      </div>
+    </div>
+    <p class="sub" data-an="up" style="--d:1.7s">توی اپ ثبتش کن تا <span class="accent">مهلتش را یادت نرود</span></p>
+  </section>
+
+  <!-- ۳: مهلت ۳۰ روز (۷–۱۱.۵ ثانیه) -->
+  <section class="scene">
+    <span class="kicker" data-an="up">مهلت</span>
+    <h2 class="h2" data-an="up" style="--d:.05s">اگه ثبت‌نشده باشه…</h2>
+    <div class="ring" data-an="pop" style="--d:.2s">
+      <svg viewBox="0 0 160 160">
+        <circle class="ring-bg" cx="80" cy="80" r="62"/>
+        <circle class="ring-fg" cx="80" cy="80" r="62" data-an="ring"/>
+      </svg>
+      <div class="ring-mid"><strong data-an="pop" style="--d:.4s">۳۰</strong><span>روز</span></div>
+    </div>
+    <p class="sub" data-an="up" style="--d:.6s">از اولین اتصال به شبکه آنتن داری؛ <span class="bad">بعدش اپراتور قطعش می‌کند.</span></p>
+    <p class="tiny" data-an="up" style="--d:1s">تاریخ را بده تا شمارش روزها و یادآور تقویم برایت ساخته شود.</p>
+  </section>
+
+  <!-- ۴: ۷ روش (۱۱.۵–۱۶ ثانیه) -->
+  <section class="scene">
+    <span class="kicker kicker--blue" data-an="up">۷ روش</span>
+    <h2 class="h2" data-an="up" style="--d:.08s">کدوم به گوشی تو<br>می‌خوره؟</h2>
+    <div class="m-grid">
+      <span class="m-chip hl" data-an="pop" style="--d:.3s">آیتل (پل تماس)</span>
+      <span class="m-chip" data-an="pop" style="--d:.42s">گوشی دوم + دایورت</span>
+      <span class="m-chip" data-an="pop" style="--d:.54s">مبدل IKOS</span>
+      <span class="m-chip" data-an="pop" style="--d:.66s">پروفایل آنتن</span>
+      <span class="m-chip" data-an="pop" style="--d:.78s">رجیستری رسمی</span>
+      <span class="m-chip" data-an="pop" style="--d:.9s">تغییر IMEI</span>
+      <span class="m-chip" data-an="pop" style="--d:1.02s">eSIM خارجی</span>
+    </div>
+    <p class="sub" data-an="up" style="--d:1.3s">با چند سؤال، اپ برات <span class="accent">رتبه‌بندی‌شان می‌کند</span></p>
+  </section>
+
+  <!-- ۵: ابزار رایگان + سیو (۱۶–۲۰.۵ ثانیه) -->
+  <section class="scene">
+    <span class="kicker" data-an="up">ابزار رایگان</span>
+    <h2 class="h2" data-an="up" style="--d:.08s">چیزهایی که واقعاً<br>به کارت می‌آید</h2>
+    <div class="rows">
+      <div class="row" data-an="pop" style="--d:.3s">
+        <i>⚡</i>
+        <span>پروفایل آنتن<small>ساخت و نصب mobileconfig برای APN اپراتور</small></span>
+      </div>
+      <div class="row" data-an="pop" style="--d:.65s">
+        <i>✓</i>
+        <span>اعتبارسنجی IMEI<small>رقم کنترلی و کپی</small></span>
+      </div>
+      <div class="row" data-an="pop" style="--d:1s">
+        <i>◷</i>
+        <span>یادآور تقویم ۳۰ روزه<small>۳ روز قبل و روز آخر خبردار می‌شوی</small></span>
+      </div>
+    </div>
+    <div class="save" data-an="pop" style="--d:1.4s">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21V3Z"/></svg>
+      <span>سیو کن تا یادت نره</span>
+    </div>
+  </section>
+
+  <!-- ۶: برند و دعوت (۲۰.۵–۲۴ ثانیه) -->
+  <section class="scene">
+    <span class="logo" data-an="pop" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 20v-3M9 20v-7M14 20V9M19 20V4"/></svg>
+    </span>
+    <h1 class="h1" data-an="up" style="--d:.15s">آنتن‌یار</h1>
+    <p class="sub" data-an="up" style="--d:.3s">رایگان • بدون نصب • فارسی</p>
+    <span class="cta" data-an="pop" style="--d:.55s">لینک در بایو</span>
+    <p class="tiny" data-an="up" style="--d:.8s">هیچ اپی به‌تنهایی آنتن نمی‌دهد؛ آنتن‌یار کمک می‌کند تصمیم درست بگیری.</p>
+  </section>
+</div>
+
+<script>
+(function () {
+  var SCENES = [[0, 3], [3, 7], [7, 11.5], [11.5, 16], [16, 20.5], [20.5, 24]];
+  var TOTAL = 24;
+  var stage = document.getElementById('stage');
+  var bar = document.querySelector('#bar i');
+  var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
+  var cur = -1, t0 = 0;
+
+  function clearScenes() {
+    for (var i = 0; i < scenes.length; i++) scenes[i].classList.remove('on');
+    cur = -1;
+  }
+  function start() { clearScenes(); t0 = performance.now(); }
+  function tick() {
+    var now = performance.now();
+    if (!t0) t0 = now;
+    var t = ((now - t0) / 1000) % TOTAL;
+    var idx = 0;
+    for (var i = 0; i < SCENES.length; i++) {
+      if (t >= SCENES[i][0] && t < SCENES[i][1]) { idx = i; break; }
+    }
+    if (idx !== cur) {
+      for (var j = 0; j < scenes.length; j++) scenes[j].classList.toggle('on', j === idx);
+      cur = idx;
+    }
+    if (bar) bar.style.width = (t / TOTAL * 100).toFixed(2) + '%';
+  }
+  stage.addEventListener('click', start);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) start();
+  });
+  start();
+  tick();
+  setInterval(tick, 60);
+})();
+</script>
+</body>
+</html>
