@@ -23,6 +23,17 @@
 - `app.js` — مسیریابی، ویزارد، شمارش ۳۰ روز، سازندهٔ پروفایل و IMEI
 - `sw.js` / `manifest.webmanifest` / `icons/icon.svg` — آفلاین و نصب روی صفحهٔ اصلی
 - `reel.html` / `reel2.html` / `carousel.html` / `promo.html` — محتوای آمادهٔ اینستاگرام (ریلز و اسلایدها)
+- `.github/workflows/pages.yml` — انتشار خودکار روی شاخهٔ `gh-pages` در گیت‌هاب
+
+## استقرار و دامنهٔ .com
+
+سایت روی گیت‌هاب (`sepehrirani1313-coder/antanyar`) است و هر پوش به `main` آن را در شاخهٔ `gh-pages` می‌گذارد.
+برای فعال شدن GitHub Pages: Settings → Pages → Source: Deploy from a branch → `gh-pages` / `(root)` → Save.
+پس از آن سایت روی `https://sepehrirani1313-coder.github.io/antanyar/` بالا می‌آید.
+
+برای دامنهٔ `antanyar.com` (که در زمان بررسی آزاد بود): دامنه را از یک ثبت‌کننده بخر، بعد در همان صفحهٔ Pages آن را در Custom domain وارد کن و در DNS ثبت‌کننده این رکوردها را بگذار:
+- `A` برای `@`: `185.199.108.153`، `185.199.109.153`، `185.199.110.153`، `185.199.111.153`
+- `CNAME` برای `www`: `sepehrirani1313-coder.github.io`
 
 ## نکته
 
